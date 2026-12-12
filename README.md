@@ -1,41 +1,46 @@
 # Save It
 
-A simple daily expense tracker. Add any spending (cash, bus ticket, GPay), set a daily budget,
-and see your month in one chart.
+Know where every rupee goes. Save It is a simple daily expense tracker. Add any spending (cash, bus tickets, UPI), set a daily budget, and see your month in one chart.
+
+**Live demo:** https://save-it-xi.vercel.app
+
+> The first load can take about a minute because the free server wakes up from sleep.
 
 ## Features
-- Login / register with username and password (JWT + bcrypt)
-- Home page: "Hello <username>" and a "You saved / You spent too much" label
-- Monthly chart of daily spending (red bar = crossed the daily budget)
-- Centre box to add spending with a label (Food, Travel, ...)
-- Today vs the last 2 days comparison
-- Daily budget only (no salary), with a month-end result
-- Category breakdown, spending list, delete entries, previous months
 
-## Tech
-React (Vite) + Recharts | Node.js + Express | MongoDB (Mongoose) | JWT
+- Sign up and login with username and password (JWT + bcrypt)
+- Home page with a "You saved" or "You spent too much" status
+- Monthly chart of daily spending (red bar means over the daily budget)
+- Quick add box with labels like Food, Travel and Bills
+- Compare today with the last 2 days
+- Set only a daily budget (no salary needed) and see the month-end result
+- Category breakdown, spending list, delete entries and previous months
+- Works on mobile and desktop
+
+## Tech Stack
+
+- **Frontend:** React, Vite, Recharts
+- **Backend:** Node.js, Express
+- **Database:** MongoDB Atlas (Mongoose)
+- **Auth:** JWT, bcryptjs
+- **Deployment:** Vercel (frontend), Render (backend)
 
 ## Run on your computer
-1. Install Node.js 18+ and create a free MongoDB Atlas database
-2. `cd server && npm install`
-3. `cd ../client && npm install`
-4. Copy `server/.env.example` to `server/.env` and fill in MONGO_URI and JWT_SECRET
-5. Terminal 1: `cd server && npm run dev`
-6. Terminal 2: `cd client && npm run dev`
-7. Open http://localhost:5173
 
-## Deploy (Render + MongoDB Atlas, free)
-1. MongoDB Atlas: create a free cluster, a database user, allow network access 0.0.0.0/0, copy the connection string
-2. Push this folder to a GitHub repository
-3. Render.com: New > Web Service > pick your repository
-4. Build command: `npm run build`
-5. Start command: `npm start`
-6. Environment variables: `MONGO_URI`, `JWT_SECRET`
-7. Deploy, then open the Render URL
-
-## Change the app name
-Edit `client/src/config.js` (APP_NAME and TAGLINE) and the `<title>` in `client/index.html`.
+1. Install Node.js 18 or newer and make a free MongoDB Atlas database.
+2. Clone the project: `git clone https://github.com/Parvathykk2006/save-it.git`
+3. Install server packages: `cd server` then `npm install`
+4. Install client packages: `cd ../client` then `npm install`
+5. In the `server` folder, copy `.env.example` to `.env` and fill in your values.
+6. Start the server: `cd server` then `npm run dev`
+7. Start the client in a second terminal: `cd client` then `npm run dev`
+8. Open http://localhost:5173
 
 ## API
-- POST /api/auth/register, POST /api/auth/login, GET /api/auth/me, PUT /api/auth/budget
-- POST /api/expenses, GET /api/expenses?month=YYYY-MM, GET /api/expenses/summary, DELETE /api/expenses/:id
+
+- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `PUT /api/auth/budget`
+- `POST /api/expenses`, `GET /api/expenses?month=YYYY-MM`, `GET /api/expenses/summary`, `DELETE /api/expenses/:id`
+
+## Author
+
+Built by Parvathy K K as a full-stack project.
